@@ -58,7 +58,7 @@ Setup otomatis Arch Linux yang disesuaikan untuk laptop ini (**Intel Core i5-123
      ./post-install.sh
      ```
    * Jika belum terhubung Wi-Fi, skrip otomatis membuka `nmtui` terlebih dahulu.
-   * **Restore SSH, `~/Documents`, Config AI (Claude/Antigravity), & `~/Codings` dari `rclone`:**
+   * **Restore SSH, `~/Documents`, Config AI (Claude/Antigravity), `~/.t3/projects`, & `~/Codings` dari `rclone`:**
      ```bash
      sudo pacman -S --needed rclone
      rclone config   # buat remote 'gdrive' (Google Drive)
@@ -74,6 +74,9 @@ Setup otomatis Arch Linux yang disesuaikan untuk laptop ini (**Intel Core i5-123
 
      # Restore config Claude, Antigravity, MCP, skills, & memory
      rclone cat gdrive:bariq-Modern-14-C12M/ai-configs-backup.tar.gz | tar -xzf - -C ~
+
+     # Restore project T3 (~/.t3/projects)
+     rclone cat gdrive:bariq-Modern-14-C12M/t3-projects-backup.tar.gz | tar -xzf - -C ~
 
      # Restore ~/Codings (stream langsung & ekstrak ke ~)
      rclone cat gdrive:bariq-Modern-14-C12M/codings-backup.tar.gz | tar -xzf - -C ~
