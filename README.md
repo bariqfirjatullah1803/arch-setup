@@ -21,13 +21,10 @@ Setup otomatis Arch Linux yang disesuaikan untuk laptop ini (**Intel Core i5-123
 
 1. **Backup Data, SSH (via `rclone`), & Siapkan USB Installer:**
    * Backup semua data penting dari Windows & Ubuntu sebelum menghapus disk.
-   * Backup seluruh isi `~/.ssh` (`config` & semua private key) secara **terenkripsi** ke cloud (`gdrive:`) dengan `rclone` (pastikan semua file `.pem` / key tambahan sudah dikumpulkan dulu di `~/.ssh/`):
+   * Backup seluruh isi `~/.ssh` (`config` & semua private key) ke Google Drive (`gdrive:`) dengan `rclone`:
      ```bash
-     tar -czf - -C ~ .ssh | gpg -c --cipher-algo AES256 -o /tmp/ssh-backup.tar.gz.gpg
-     rclone copy /tmp/ssh-backup.tar.gz.gpg gdrive:backup/ssh/
-     rm -f /tmp/ssh-backup.tar.gz.gpg
+     rclone copy ~/.ssh gdrive:bariq-Modern-14-C12M/ssh/ --exclude "agent/**" --exclude "environment-*"
      ```
-     > **Tips:** Simpan passphrase enkripsi GPG-nya baik-baik karena akan dipakai saat restore.
    * Download ISO Arch Linux resmi dari [archlinux.org/download](https://archlinux.org/download/).
    * Buat bootable USB menggunakan **Ventoy** atau **BalenaEtcher**.
 2. **Boot ke Arch Live ISO (Mode UEFI):**
@@ -65,11 +62,10 @@ Setup otomatis Arch Linux yang disesuaikan untuk laptop ini (**Intel Core i5-123
      ```bash
      sudo pacman -S --needed rclone
      rclone config   # buat remote 'gdrive' (Google Drive)
-     rclone copy gdrive:backup/ssh/ssh-backup.tar.gz.gpg /tmp/
-     gpg -d /tmp/ssh-backup.tar.gz.gpg | tar -xzf - -C ~
-     rm -f /tmp/ssh-backup.tar.gz.gpg
+     mkdir -p ~/.ssh
+     rclone copy gdrive:bariq-Modern-14-C12M/ssh/ ~/.ssh/
      chmod 700 ~/.ssh && chmod 600 ~/.ssh/*
-     chmod 644 ~/.ssh/*.pub 2>/dev/null || true
+     chmod 644 ~/.ssh/*.pub ~/.ssh/known_hosts* 2>/dev/null || true
      ```
    * Reboot sekali lagi agar modul `msi-ec` (`fanboost`, `fanmode`, `fanstatus`) aktif penuh.
 
