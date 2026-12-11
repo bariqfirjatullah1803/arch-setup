@@ -58,7 +58,7 @@ Setup otomatis Arch Linux yang disesuaikan untuk laptop ini (**Intel Core i5-123
      ./post-install.sh
      ```
    * Jika belum terhubung Wi-Fi, skrip otomatis membuka `nmtui` terlebih dahulu.
-   * **Restore SSH & Folder `~/Codings` dari `rclone`:**
+   * **Restore SSH, `~/Documents`, & `~/Codings` dari `rclone`:**
      ```bash
      sudo pacman -S --needed rclone
      rclone config   # buat remote 'gdrive' (Google Drive)
@@ -68,6 +68,9 @@ Setup otomatis Arch Linux yang disesuaikan untuk laptop ini (**Intel Core i5-123
      rclone copy gdrive:bariq-Modern-14-C12M/ssh/ ~/.ssh/
      chmod 700 ~/.ssh && chmod 600 ~/.ssh/*
      chmod 644 ~/.ssh/*.pub ~/.ssh/known_hosts* 2>/dev/null || true
+
+     # Restore ~/Documents
+     rclone copy gdrive:bariq-Modern-14-C12M/Documents/ ~/Documents/
 
      # Restore ~/Codings (stream langsung & ekstrak ke ~)
      rclone cat gdrive:bariq-Modern-14-C12M/codings-backup.tar.gz | tar -xzf - -C ~
